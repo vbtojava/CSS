@@ -1,0 +1,63 @@
+.toolDiv {
+    width: 80%;
+    background: #e9eef4 !important;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 0px auto;
+    background-color: hsl(120deg 20% 95%);
+    box-shadow: 17px 17px 14px 0px rgb(124, 134, 124), 
+    inset -8px -8px 16px 0px rgba(117, 133, 117, 0.7), 
+    inset 0px 14px 28px 0px hsl(120deg 20% 95%);
+}
+/* 1. 共同結構：負責按鈕的形狀、大小、基本陰影邏輯 */
+.toolDiv button, 
+.toolDiv input[type="submit"], 
+.toolDiv input[type="button"] {
+    margin: 10px;
+    border: none;
+    padding: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    display: inline-block;
+    line-height: 1;
+    transition: all 0.6s ease; /* 縮短時間，1s 太慢會感覺鈍鈍的 */
+
+    /* 共用的變數邏輯，個別按鈕只需要給 --btn-hue */
+    --btn-bg-light: hsl(var(--btn-hue), 30%, 96%);
+    --btn-shadow-gray: rgba(140, 120, 110, 0.4);
+
+    background: none; /* 初始透明 */
+    color: var(--btn-main); /* 預設文字顏色就是主題色 */
+
+    /* 陰影結構，變數會自動根據 --btn-hue 變色 */
+    box-shadow: 4px 4px 8px 0px var(--btn-shadow-gray), 
+                inset -8px -8px 16px 0px rgba(121, 121, 121, 0.4), 
+                inset 0px 14px 28px 0px var(--btn-bg-light);
+}
+
+/* 2. Hover 共同狀態：所有按鈕 Hover 時的反應是一樣的 */
+.toolDiv button:hover,
+.toolDiv input:hover {
+    color: white;
+    background-color: var(--btn-main);
+    box-shadow: 4px 4px 12px 0px var(--btn-shadow-gray), 
+                inset -8px -8px 16px 0px hsla(var(--btn-hue), 90%, 40%, 0.7), 
+                inset 0px 14px 28px 0px var(--btn-bg-light);
+}
+
+/* 3. 顏色：紅色：0,黃色：60,綠色：120,青色：180,藍色：240,紫色：300 
+      亮度：有些 50% 有點亮 */
+.btnRed { --btn-hue: 0;
+          --btn-main: hsl(var(--btn-hue), 100%, 70%); 
+}
+.btnOrg { --btn-hue: 25; 
+          --btn-main: hsl(var(--btn-hue), 100%, 60%); 
+}
+.btnGrn { --btn-hue: 120; 
+          --btn-main: hsl(var(--btn-hue), 100%, 35%); 
+}
+.btnBlu { --btn-hue: 210; 
+          --btn-main: hsl(var(--btn-hue), 100%, 70%); 
+}
